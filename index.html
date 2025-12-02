@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerenciador de Chamados</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="app-header">
+<h1>Gerenciador de Chamados</h1>
+<div class="role-switcher">
+<label for="role">Perfil</label>
+<select id="role">
+<option value="Central">Central</option>
+<option value="Sustentação">Sustentação</option>
+<option value="Projetos">Projetos</option>
+<option value="PO">PO</option>
+</select>
+</div>
+</header>
+
+<main class="container">
+<section class="card" id="create-section">
+<h2>Novo Chamado</h2>
+<form id="create-form">
+<div class="grid">
+<div class="field">
+<label for="titulo">Título</label>
+<input id="titulo" type="text" required maxlength="120">
+</div>
+<div class="field">
+<label for="tipo">Tipo</label>
+<select id="tipo" required>
+<option value="BUG">BUG</option>
+<option value="MELHORIA">MELHORIA</option>
+</select>
+</div>
+<div class="field">
+<label for="escala">Escala da melhoria</label>
+<select id="escala" disabled>
+<option value="Pequena">Pequena</option>
+<option value="Grande">Grande</option>
+</select>
+</div>
+<div class="field field-full">
+<label for="descricao">Descrição</label>
+<textarea id="descricao" rows="3" required maxlength="1000"></textarea>
+</div>
+</div>
+<div class="actions">
+<button type="submit" id="btn-criar">Criar chamado</button>
+</div>
+</form>
+</section>
+
+
+<section class="grid two-cols">
+<section class="card" id="list-section">
+<h2>Chamados</h2>
+<div class="table-wrap">
+<table class="table" id="tickets-table">
+<thead>
+<tr>
+<th>#</th>
+<th>Título</th>
+<th>Tipo</th>
+<th>Time</th>
+<th>Status</th>
+<th>Prioridade</th>
+<th>Ações</th>
+</tr>
+<thead>
+<tbody id="tickets-body"></tbody>
+</table>
+</div>
+</section>
+
+<section class="card" id="po-section">
+<h2>Backlog de Projetos (PO)</h2>
+<div class="table-wrap">
+<table class="table" id="po-table">
+<thead>
+<tr>
+<th>#</th>
+<th>Título</th>
+<th>Tipo</th>
+<th>Status</th>
+<th>Definir prioridade</th>
+</tr>
+<thead>
+<tbody id="po-body"></tbody>
+</table>
+</div>
+</section>
+</section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
